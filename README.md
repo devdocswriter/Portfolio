@@ -1,5 +1,7 @@
 # Shailesh Jha — Portfolio
 
+[![Docs quality](https://github.com/devdocswriter/Portfolio/actions/workflows/docs-quality.yml/badge.svg)](https://github.com/devdocswriter/Portfolio/actions/workflows/docs-quality.yml)
+
 A technical writer's portfolio, laid out as a documentation site drawn on paper. Plain HTML, CSS and JS, with no build step, ready for GitHub Pages.
 
 **Live site:** [notjustdocs.com](https://notjustdocs.com) · **Skills API:** [`/api/skills.json`](https://notjustdocs.com/api/skills.json) · [LinkedIn](https://www.linkedin.com/in/jhashail/)
@@ -63,6 +65,27 @@ The site is served at **https://notjustdocs.com** through GitHub Pages. DNS is m
 | `assets/og-image.png` | 1200×630 link preview for LinkedIn, Slack and X |
 
 Social and search metadata (canonical URL, Open Graph, Twitter card and JSON-LD `Person` schema) lives in the `<head>` of `index.html`.
+
+## Pages
+
+| Path | What it is |
+|---|---|
+| `/` | The portfolio (`index.html`) |
+| `/writing/` | Articles. Add a post as `writing/<slug>.html` and list it in `writing/index.html` |
+| `/samples/skills-api` | Hosted API reference writing sample |
+| `/api/skills.json` | The live Skills API |
+| `/api/openapi.yaml` | OpenAPI 3.1 spec for the Skills API |
+
+Inner pages share `assets/css/pages.css`.
+
+## Quality checks
+
+Every push and pull request runs `.github/workflows/docs-quality.yml`:
+
+- **Vale** lints prose against the Microsoft Writing Style Guide, using the custom vocabulary in `.github/styles/config/vocabularies/Portfolio/accept.txt`. Add product names there when Vale flags them.
+- **lychee** checks every link in HTML and Markdown files. It also runs every Monday to catch link rot. Skip known false positives in `.lycheeignore`.
+
+To run Vale locally: `vale sync && vale README.md index.html writing samples`.
 
 ## Preview locally
 ```bash

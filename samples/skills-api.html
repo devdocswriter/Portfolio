@@ -1,1 +1,226 @@
-<!-- replaced in next commit -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skills API reference · Writing sample · notjustdocs</title>
+<meta name="description" content="API reference writing sample by Shailesh Jha: a complete, testable reference for the public GET /api/skills.json endpoint, with an OpenAPI 3.1 spec." />
+<meta name="author" content="Shailesh Jha" />
+<link rel="canonical" href="https://notjustdocs.com/samples/skills-api" />
+<meta name="theme-color" content="#a9c4b8" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="notjustdocs" />
+<meta property="og:title" content="Skills API reference · writing sample" />
+<meta property="og:description" content="A complete, testable API reference with an OpenAPI 3.1 spec." />
+<meta property="og:url" content="https://notjustdocs.com/samples/skills-api" />
+<meta property="og:image" content="https://notjustdocs.com/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='6' width='44' height='52' rx='4' fill='%23f8f5ee' stroke='%232a2420' stroke-width='3'/><path d='M18 20h28M18 30h28M18 40h18' stroke='%232c4f9e' stroke-width='3' stroke-linecap='round'/><path d='M16 29h24' stroke='%23f8dc4c' stroke-width='7' opacity='.7'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;800&family=Caveat:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="../">📓 notjust<b>docs</b></a>
+    <nav aria-label="Site">
+      <a href="../">Portfolio</a>
+      <a href="../writing/">Writing</a>
+      <a href="skills-api" aria-current="page">API sample</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc" aria-label="On this page">
+    <p>Skills API</p>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#quickstart">Quickstart</a></li>
+      <li><a href="#get-skills">Get skills</a></li>
+      <li><a href="#response">Response fields</a></li>
+      <li><a href="#errors">Errors</a></li>
+      <li><a href="#behavior">Caching and CORS</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+    </ol>
+    <p style="margin-top:14px">Spec</p>
+    <ol><li><a href="../api/openapi.yaml">openapi.yaml</a></li></ol>
+  </aside>
+
+  <main id="main" class="sheet">
+    <p class="crumbs"><a href="../">Docs</a> / <a href="../#samples">Writing samples</a> / Skills API reference</p>
+    <p class="kicker">Writing sample · API reference</p>
+    <h1>Skills API reference</h1>
+    <p class="byline">Version 1.0.0 · OpenAPI 3.1 · Updated <time datetime="2026-12-17">17 Dec 2026</time></p>
+
+    <div class="callout callout--note"><b>About this sample</b><p>This is a complete reference for a real, public endpoint on this site, so you can test every example on this page. It shows how I structure API docs: a task-first quickstart, an exact field reference, error behavior and a changelog, all backed by a machine-readable <a href="../api/openapi.yaml">OpenAPI spec</a>.</p></div>
+
+    <h2 id="overview">Overview</h2>
+    <p>The Skills API returns one JSON document that describes the tools, platforms and techniques I work with, grouped by area. Use it to filter skills programmatically, or to check how a reference page maps to a spec.</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Base URL</th><td><code>https://notjustdocs.com</code></td></tr>
+          <tr><th scope="row">Authentication</th><td>None. The endpoint is public and read-only.</td></tr>
+          <tr><th scope="row">Format</th><td>JSON, UTF-8</td></tr>
+          <tr><th scope="row">Methods</th><td><code>GET</code> only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="quickstart">Quickstart</h2>
+    <p>Get the list of AI skills in one command. You need <code>curl</code> and <a href="https://jqlang.github.io/jq/">jq</a>.</p>
+    <pre><code>curl -s https://notjustdocs.com/api/skills.json | jq '.skills.ai'</code></pre>
+    <p>The command prints a JSON array of strings, starting with <code>"RAG workflows"</code>.</p>
+
+    <h2 id="get-skills">Get skills</h2>
+    <p><span class="endpoint"><span class="method">GET</span> /api/skills.json</span></p>
+    <p>Returns the full skills document. The endpoint takes no path parameters, query parameters or request body.</p>
+
+    <h3>Request examples</h3>
+    <div class="tabs" role="tablist" aria-label="Request example language">
+      <button role="tab" id="t-curl" aria-selected="true" aria-controls="p-curl">cURL</button>
+      <button role="tab" id="t-js" aria-selected="false" aria-controls="p-js" tabindex="-1">JavaScript</button>
+      <button role="tab" id="t-py" aria-selected="false" aria-controls="p-py" tabindex="-1">Python</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-curl" aria-labelledby="t-curl">
+<pre><code>curl -s https://notjustdocs.com/api/skills.json</code></pre>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-js" aria-labelledby="t-js" hidden>
+<pre><code>const res = await fetch("https://notjustdocs.com/api/skills.json");
+if (!res.ok) throw new Error("Request failed: " + res.status);
+const data = await res.json();
+console.log(data.skills.api_tooling);</code></pre>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-py" aria-labelledby="t-py" hidden>
+<pre><code>import requests
+
+res = requests.get("https://notjustdocs.com/api/skills.json", timeout=10)
+res.raise_for_status()
+print(res.json()["skills"]["docs_as_code"])</code></pre>
+    </div>
+
+    <h3>Try it</h3>
+    <p><button class="btn btn--blue" type="button" id="try">Send request ▸</button> <span id="status" aria-live="polite" class="byline"></span></p>
+    <pre id="out" hidden><code></code></pre>
+
+    <h3>Response example</h3>
+    <p><span class="pill">200 OK</span> <code>application/json</code></p>
+<pre><code>{
+  "name": "Shailesh Jha",
+  "role": "Senior Technical Content Engineer",
+  "experience_years": 9,
+  "location": "Bengaluru, India",
+  "skills": {
+    "writing": ["API references", "SDK guides", "tutorials", "..."],
+    "ai": ["RAG workflows", "prompt engineering", "..."],
+    "api_tooling": ["REST", "OpenAPI/Swagger", "Postman", "..."],
+    "docs_as_code": ["Git", "GitHub Actions", "Markdown", "..."],
+    "platforms": ["Salesforce Knowledge", "Confluence", "..."],
+    "cloud": ["AWS (IAM, EC2, S3)", "Nutanix AOS", "..."],
+    "governance": ["style guides", "terminology", "..."]
+  },
+  "certifications": ["Nutanix Certified Professional – Multicloud Infrastructure (NCP-MCI 6.10)"],
+  "contact": {
+    "email": "shajha1309@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/jhashail/"
+  }
+}</code></pre>
+
+    <h2 id="response">Response fields</h2>
+    <p>All fields are always present. Arrays are never <code>null</code>, but a future version could return an empty array.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Full name.</td></tr>
+          <tr><td><code>role</code></td><td>string</td><td>Current job title.</td></tr>
+          <tr><td><code>experience_years</code></td><td>integer</td><td>Years working in documentation. Minimum <code>0</code>.</td></tr>
+          <tr><td><code>location</code></td><td>string</td><td>City and country.</td></tr>
+          <tr><td><code>skills</code></td><td>object</td><td>Skills grouped by area. Every property below is an array of strings.</td></tr>
+          <tr><td><code>skills.writing</code></td><td>string[]</td><td>Document types produced.</td></tr>
+          <tr><td><code>skills.ai</code></td><td>string[]</td><td>AI techniques and assistants evaluated or used.</td></tr>
+          <tr><td><code>skills.api_tooling</code></td><td>string[]</td><td>API specs, standards and tools.</td></tr>
+          <tr><td><code>skills.docs_as_code</code></td><td>string[]</td><td>Git-based authoring and publishing tools.</td></tr>
+          <tr><td><code>skills.platforms</code></td><td>string[]</td><td>CMSs and authoring tools.</td></tr>
+          <tr><td><code>skills.cloud</code></td><td>string[]</td><td>Infrastructure products documented.</td></tr>
+          <tr><td><code>skills.governance</code></td><td>string[]</td><td>Content governance practices.</td></tr>
+          <tr><td><code>certifications</code></td><td>string[]</td><td>Current professional certifications.</td></tr>
+          <tr><td><code>contact.email</code></td><td>string (email)</td><td>Preferred contact address.</td></tr>
+          <tr><td><code>contact.linkedin</code></td><td>string (URI)</td><td>LinkedIn profile URL.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="errors">Errors</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>When it happens</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><code>404 Not Found</code></td><td>The path is wrong, for example <code>/api/skill.json</code>. The body is an HTML page, not JSON.</td><td>Check the path. Check <code>res.ok</code> before you parse JSON.</td></tr>
+          <tr><td><code>405</code> or other <code>4xx</code></td><td>You used a method other than <code>GET</code> or <code>HEAD</code>.</td><td>Use <code>GET</code>. The API is read-only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--warn"><b>Warning</b><p>Because errors return HTML, calling <code>res.json()</code> without checking the status throws a parse error. The JavaScript and Python examples above check the status first.</p></div>
+
+    <h2 id="behavior">Caching and CORS</h2>
+    <ul>
+      <li><strong>Caching.</strong> GitHub Pages serves the file with a short cache lifetime (currently about 10 minutes). After an update, allow a few minutes before you expect new values.</li>
+      <li><strong>CORS.</strong> Responses include <code>Access-Control-Allow-Origin: *</code>, so you can call the endpoint from browser code on any site.</li>
+      <li><strong>Rate limits.</strong> None are published. Please cache the response if you poll it.</li>
+    </ul>
+
+    <h2 id="changelog">Changelog</h2>
+    <p><span class="tag tag--added">1.0.0</span> <time datetime="2026-12-17">17 Dec 2026</time>. Published the OpenAPI 3.1 spec and this reference. Added <code>skills.governance</code> to the documented fields.</p>
+  </main>
+</div>
+
+<footer class="foot">
+  <span>© 2026 Shailesh Jha</span>
+  <a href="../#samples">More writing samples</a>
+  <a href="https://github.com/devdocswriter/Portfolio/blob/main/samples/skills-api.html">✎ Edit this page on GitHub</a>
+</footer>
+
+<script>
+  // Tabs: click and arrow-key navigation.
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+  // Try it: calls the real endpoint.
+  document.getElementById('try').addEventListener('click', async function () {
+    const status = document.getElementById('status');
+    const out = document.getElementById('out');
+    status.textContent = 'Sending…';
+    try {
+      const t0 = performance.now();
+      const res = await fetch('../api/skills.json', { cache: 'no-store' });
+      const ms = Math.round(performance.now() - t0);
+      status.textContent = res.status + ' ' + (res.ok ? 'OK' : res.statusText) + ' · ' + ms + ' ms';
+      out.querySelector('code').textContent = res.ok ? JSON.stringify(await res.json(), null, 2) : await res.text();
+      out.hidden = false;
+    } catch (err) {
+      status.textContent = 'Request failed: ' + err.message;
+    }
+  });
+</script>
+</body>
+</html>

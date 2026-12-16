@@ -1,0 +1,8 @@
+# URLs lychee should skip (regular expressions).
+# LinkedIn blocks bots with status 999.
+linkedin\.com
+# Preconnect hints, not real pages.
+^https://fonts\.googleapis\.com/?$
+^https://fonts\.gstatic\.com/?$
+# Edit links redirect to sign-in.
+github\.com/devdocswriter/Portfolio/(edit|blob)/

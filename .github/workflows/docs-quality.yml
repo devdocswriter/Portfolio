@@ -20,7 +20,7 @@ jobs:
     name: Prose lint (Vale)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: errata-ai/vale-action@reviewdog
         with:
           files: '["README.md", "index.html", "writing", "samples"]'
@@ -31,7 +31,7 @@ jobs:
     name: Link check (lychee)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
@@ -39,5 +39,6 @@ jobs:
             --max-retries 3
             --accept 200,204,206,403,429
             --fallback-extensions html
+            --root-dir "${{ github.workspace }}"
             "./**/*.html" "./**/*.md"
           fail: true

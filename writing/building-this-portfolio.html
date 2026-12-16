@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building my portfolio as a documentation site · notjustdocs</title>
+<meta name="description" content="Why I rebuilt my technical writing portfolio as a docs site: a changelog for my career, a real API for my skills, and a docs-as-code pipeline with Vale and link checks." />
+<meta name="author" content="Shailesh Jha" />
+<link rel="canonical" href="https://notjustdocs.com/writing/building-this-portfolio" />
+<meta name="theme-color" content="#a9c4b8" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="notjustdocs" />
+<meta property="og:title" content="Building my portfolio as a documentation site" />
+<meta property="og:description" content="A changelog for my career, a real API for my skills, and a docs-as-code pipeline behind it." />
+<meta property="og:url" content="https://notjustdocs.com/writing/building-this-portfolio" />
+<meta property="og:image" content="https://notjustdocs.com/assets/og-image.png" />
+<meta property="article:published_time" content="2026-12-17" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='6' width='44' height='52' rx='4' fill='%23f8f5ee' stroke='%232a2420' stroke-width='3'/><path d='M18 20h28M18 30h28M18 40h18' stroke='%232c4f9e' stroke-width='3' stroke-linecap='round'/><path d='M16 29h24' stroke='%23f8dc4c' stroke-width='7' opacity='.7'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;800&family=Caveat:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/pages.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building my portfolio as a documentation site",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "image": "https://notjustdocs.com/assets/og-image.png",
+  "mainEntityOfPage": "https://notjustdocs.com/writing/building-this-portfolio",
+  "author": { "@type": "Person", "@id": "https://notjustdocs.com/#person", "name": "Shailesh Jha", "url": "https://notjustdocs.com/" },
+  "publisher": { "@type": "Person", "@id": "https://notjustdocs.com/#person", "name": "Shailesh Jha" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="../">📓 notjust<b>docs</b></a>
+    <nav aria-label="Site">
+      <a href="../">Portfolio</a>
+      <a href="./" aria-current="page">Writing</a>
+      <a href="../samples/skills-api">API sample</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#why">Why a docs site</a></li>
+      <li><a href="#mapping">Mapping a career to docs</a></li>
+      <li><a href="#stack">The stack</a></li>
+      <li><a href="#pipeline">The docs-as-code pipeline</a></li>
+      <li><a href="#checklist">A checklist you can steal</a></li>
+    </ol>
+  </aside>
+
+  <main id="main" class="sheet">
+    <p class="crumbs"><a href="../">Docs</a> / <a href="./">Writing</a> / Building this portfolio</p>
+    <p class="kicker">Writing · Docs-as-Code</p>
+    <h1>Building my portfolio as a documentation site</h1>
+    <p class="byline">Shailesh Jha · <time datetime="2026-12-17">17 Dec 2026</time> · 6 min read</p>
+
+    <p class="lede">Hiring managers judge technical writers by their documentation. So I stopped writing <em>about</em> my documentation skills and shipped my portfolio <mark>as documentation</mark>.</p>
+
+    <h2 id="why">Why a docs site</h2>
+    <p>Most writer portfolios are a résumé with a gallery of links. That's fine, but it asks the reader to imagine how you'd structure their product's docs. A docs-shaped portfolio removes the imagining. Within a few seconds, a reviewer can see how I handle navigation, information architecture, callouts, reference tables and tone.</p>
+    <p>It also solves a practical problem: much of my best work is internal. A knowledge base behind a login can't go in a portfolio, but the <em>patterns</em> I use there can.</p>
+
+    <h2 id="mapping">Mapping a career to docs</h2>
+    <p>Every section of the site borrows a documentation convention that readers already know. That keeps it scannable and makes the joke land without explaining it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What a portfolio needs</th><th>Docs convention I used</th><th>Why it works</th></tr></thead>
+        <tbody>
+          <tr><td>Short intro</td><td>Overview page with breadcrumbs</td><td>The first screen answers "who, what, where".</td></tr>
+          <tr><td>How to work with me</td><td>Quickstart in three steps</td><td>A process, not adjectives.</td></tr>
+          <tr><td>Proof of impact</td><td>Case study with a pipeline diagram and Warning callout</td><td>Shows the problem, the system and the caveats.</td></tr>
+          <tr><td>Work history</td><td>Changelog in <a href="https://keepachangelog.com/">Keep a Changelog</a> format</td><td>Added / Fixed / Improved forces outcome-first bullets.</td></tr>
+          <tr><td>Skills</td><td>A real API: <a href="../api/skills.json"><code>GET /api/skills.json</code></a></td><td>The reader can call it. It's documented with an <a href="../samples/skills-api">OpenAPI reference</a>.</td></tr>
+          <tr><td>Values</td><td>Style guide Do / Don't cards</td><td>Opinions shown as rules I enforce.</td></tr>
+          <tr><td>Contact</td><td>Support page with "Was this page helpful?"</td><td>A call to action every docs reader recognizes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--tip"><b>Tip</b><p>The Changelog format is the most reusable idea here. Writing each role as <em>Added</em>, <em>Fixed</em> and <em>Improved</em> pushes you to describe what changed because you were there, rather than listing duties.</p></div>
+
+    <h2 id="stack">The stack</h2>
+    <p>I wanted something any writer could fork and edit without learning a framework:</p>
+    <ul>
+      <li><strong>Plain HTML, CSS and JavaScript.</strong> No build step. All the copy lives in one <code>index.html</code>, with each section marked by a comment.</li>
+      <li><strong>Hand-drawn details</strong> from <a href="https://roughjs.com">rough.js</a> and rough-notation: the red-pen edits, highlights and sketchy borders.</li>
+      <li><strong>Accessible by default.</strong> A skip link, semantic landmarks and real headings. Motion respects <code>prefers-reduced-motion</code>, and the page reads fine with JavaScript turned off.</li>
+      <li><strong>Hosting on GitHub Pages</strong> with a custom domain, <a href="../">notjustdocs.com</a>, and HTTPS enforced.</li>
+    </ul>
+
+    <h2 id="pipeline">The docs-as-code pipeline</h2>
+    <p>If I claim docs-as-code on my résumé, the portfolio should run on it. Every change goes through Git and is checked automatically:</p>
+    <ol>
+      <li><strong>Commit</strong> with <a href="https://www.conventionalcommits.org/">Conventional Commits</a> (<code>feat:</code>, <code>docs:</code>, <code>fix:</code>), so the history reads like release notes.</li>
+      <li><strong>Prose lint</strong> with <a href="https://vale.sh">Vale</a> and the Microsoft Writing Style Guide rules, plus a custom vocabulary for product names.</li>
+      <li><strong>Link check</strong> with <a href="https://lychee.cli.rs">lychee</a> on every push and every Monday, because links rot even when nobody touches the site.</li>
+      <li><strong>Publish</strong> automatically with GitHub Pages.</li>
+    </ol>
+    <p>For discoverability, the site ships what a good docs portal ships: a canonical URL, Open Graph and Twitter preview cards, JSON-LD structured data, a <code>sitemap.xml</code>, a <code>robots.txt</code> and a 404 page that helps people recover.</p>
+    <div class="callout callout--note"><b>Note</b><p>The source is public at <a href="https://github.com/devdocswriter/Portfolio">github.com/devdocswriter/Portfolio</a>. The README explains how to fork it and edit each section.</p></div>
+
+    <h2 id="checklist">A checklist you can steal</h2>
+    <p>If you're a technical writer building your own portfolio, here's the short version:</p>
+    <ul>
+      <li>Pick one docs convention per section, and let the structure do the talking.</li>
+      <li>Lead every role with outcomes. Numbers beat adjectives.</li>
+      <li>Host at least one sample you own, so a reviewer never hits a login wall.</li>
+      <li>Put the site in Git, and add one automated check. Even a link checker counts.</li>
+      <li>Add a preview image. Most people first see your site as a LinkedIn link card.</li>
+    </ul>
+
+    <hr />
+    <p>Questions, or want to compare notes on docs tooling? <a href="../#contact">Get in touch</a>.</p>
+  </main>
+</div>
+
+<footer class="foot">
+  <span>© 2026 Shailesh Jha</span>
+  <a href="./">All writing</a>
+  <a href="https://github.com/devdocswriter/Portfolio/blob/main/writing/building-this-portfolio.html">✎ Edit this page on GitHub</a>
+</footer>
+</body>
+</html>

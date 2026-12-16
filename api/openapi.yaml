@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: notjustdocs Skills API
+  version: 1.0.0
+  summary: Read-only JSON describing Shailesh Jha's skills, tools and certifications.
+  description: |
+    A single static endpoint served by GitHub Pages from notjustdocs.com.
+    No authentication, no rate-limit headers and no write operations.
+    Reference documentation: https://notjustdocs.com/samples/skills-api
+  contact:
+    name: Shailesh Jha
+    url: https://notjustdocs.com/#contact
+    email: shajha1309@gmail.com
+servers:
+  - url: https://notjustdocs.com
+    description: Production (GitHub Pages)
+paths:
+  /api/skills.json:
+    get:
+      operationId: getSkills
+      summary: Get skills
+      description: Returns the tools, platforms and techniques Shailesh works with, grouped by area.
+      tags: [Skills]
+      security: []
+      responses:
+        '200':
+          description: The full skills document.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillsDocument'
+              example:
+                name: Shailesh Jha
+                role: Senior Technical Content Engineer
+                experience_years: 9
+                location: Bengaluru, India
+                skills:
+                  writing: [API references, SDK guides, tutorials]
+                  ai: [RAG workflows, prompt engineering]
+                  api_tooling: [REST, OpenAPI/Swagger, Postman]
+                  docs_as_code: [Git, GitHub Actions, Markdown]
+                  platforms: [Salesforce Knowledge, Confluence]
+                  cloud: [Nutanix AOS, Prism Central]
+                  governance: [style guides, terminology]
+                certifications: [Nutanix Certified Professional – Multicloud Infrastructure (NCP-MCI 6.10)]
+                contact:
+                  email: shajha1309@gmail.com
+                  linkedin: https://www.linkedin.com/in/jhashail/
+        '404':
+          description: The path is wrong. GitHub Pages returns its HTML 404 page, not JSON.
+components:
+  schemas:
+    SkillsDocument:
+      type: object
+      required: [name, role, experience_years, location, skills, certifications, contact]
+      properties:
+        name:
+          type: string
+          description: Full name.
+        role:
+          type: string
+          description: Current job title.
+        experience_years:
+          type: integer
+          minimum: 0
+          description: Years working in documentation.
+        location:
+          type: string
+          description: City and country.
+        skills:
+          $ref: '#/components/schemas/Skills'
+        certifications:
+          type: array
+          items: { type: string }
+          description: Current professional certifications.
+        contact:
+          $ref: '#/components/schemas/Contact'
+    Skills:
+      type: object
+      description: Skills grouped by area. Each value is a list of short labels.
+      required: [writing, ai, api_tooling, docs_as_code, platforms, cloud, governance]
+      properties:
+        writing: { type: array, items: { type: string }, description: Document types produced. }
+        ai: { type: array, items: { type: string }, description: AI techniques and assistants evaluated or used. }
+        api_tooling: { type: array, items: { type: string }, description: API specs, standards and tools. }
+        docs_as_code: { type: array, items: { type: string }, description: Git-based authoring and publishing tools. }
+        platforms: { type: array, items: { type: string }, description: CMSs and authoring tools. }
+        cloud: { type: array, items: { type: string }, description: Infrastructure products documented. }
+        governance: { type: array, items: { type: string }, description: Content governance practices. }
+    Contact:
+      type: object
+      required: [email, linkedin]
+      properties:
+        email: { type: string, format: email }
+        linkedin: { type: string, format: uri }

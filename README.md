@@ -2,6 +2,8 @@
 
 A technical writer's portfolio, laid out as a documentation site drawn on paper. Plain HTML, CSS and JS, with no build step, ready for GitHub Pages.
 
+**Live site:** [notjustdocs.com](https://notjustdocs.com) · **Skills API:** [`/api/skills.json`](https://notjustdocs.com/api/skills.json) · [LinkedIn](https://www.linkedin.com/in/jhashail/)
+
 ## What's inside
 | Section | What it is |
 |---|---|
@@ -47,6 +49,20 @@ Fig. 1 shows how code becomes docs, in four stages driven by one progress value 
 4. **Publish:** the doc flips from draft to published and gets a REVIEWED stamp.
 
 It's plain HTML text, not images, so it stays sharp and is easy to edit. Change the code in the `.jcode` block and the doc in `.jdoc` in `index.html`. Each `data-k` token in the code flies to the `.slot` with the matching `data-t`. Timings live in the `MARKS` and `FLIGHTS` arrays in `assets/js/main.js`. With reduced motion, the finished state shows without animation.
+
+## Custom domain and discoverability
+
+The site is served at **https://notjustdocs.com** through GitHub Pages. DNS is managed at Hostinger: four `A` records for `@` point to GitHub Pages, and `www` is a `CNAME` to `devdocswriter.github.io`. The `CNAME` file in this repo holds the domain; don't delete it.
+
+| File | Purpose |
+|---|---|
+| `CNAME` | Tells GitHub Pages which custom domain to serve |
+| `robots.txt` | Allows crawling and points to the sitemap |
+| `sitemap.xml` | Lists public URLs. Update `lastmod` when content changes |
+| `404.html` | Docs-style "page not documented" error page |
+| `assets/og-image.png` | 1200×630 link preview for LinkedIn, Slack and X |
+
+Social and search metadata (canonical URL, Open Graph, Twitter card and JSON-LD `Person` schema) lives in the `<head>` of `index.html`.
 
 ## Preview locally
 ```bash

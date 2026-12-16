@@ -6,3 +6,5 @@ linkedin\.com
 ^https://fonts\.gstatic\.com/?$
 # Edit links redirect to sign-in.
 github\.com/devdocswriter/Portfolio/(edit|blob)/
+# Local preview URL in the README.
+^http://localhost
